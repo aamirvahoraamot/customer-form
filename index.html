@@ -1,13 +1,225 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Customer Form</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Information Form</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#1f3b75;
+    margin-bottom:10px;
+}
+
+.request-info{
+    background:#eef4ff;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:25px;
+    color:#1f3b75;
+    font-weight:600;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d6d6d6;
+    border-radius:8px;
+    font-size:14px;
+}
+
+textarea{
+    min-height:120px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#1f3b75;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16305f;
+}
+
+.success{
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    background:#e8f8ed;
+    color:#2c7a42;
+    border-radius:8px;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>Hello World</h1>
+<div class="container">
 
-    <p>If you can see this page, GitHub Pages is working correctly.</p>
+<div class="header">
+<h1>Customer Information Form</h1>
+<p>Please complete the information below.</p>
+</div>
+
+<div class="request-info">
+Request ID:
+<span id="requestIdDisplay">
+Loading...
+</span>
+</div>
+
+<form id="customerForm">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text"
+       id="fullName"
+       required>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email"
+       id="email"
+       required>
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="text"
+       id="phone">
+</div>
+
+<div class="form-group">
+<label>Department</label>
+<select id="department">
+
+<option value="">
+Select Department
+</option>
+
+<option>
+Finance
+</option>
+
+<option>
+HR
+</option>
+
+<option>
+IT
+</option>
+
+<option>
+Operations
+</option>
+
+</select>
+</div>
+
+<div class="form-group">
+<label>Comments</label>
+<textarea id="comments"></textarea>
+</div>
+
+<button type="submit">
+Submit
+</button>
+
+</form>
+
+<div id="successMessage"
+     class="success">
+
+Form submitted successfully.
+
+</div>
+
+</div>
+
+<script>
+
+const urlParams =
+new URLSearchParams(
+window.location.search
+);
+
+const requestId =
+urlParams.get("requestId");
+
+document
+.getElementById(
+"requestIdDisplay"
+)
+.innerText =
+requestId || "Not Provided";
+
+document
+.getElementById(
+"customerForm"
+)
+.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+alert(
+"Form submission will be connected to Power Automate in the next step."
+);
+
+});
+
+</script>
 
 </body>
+
 </html>
